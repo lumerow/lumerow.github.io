@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lumerow — a cozy reading tracker for iPhone</title>
+  <meta name="description" content="Lumerow is a calm reading tracker for iPhone. Time your reading sessions, keep your streak, save quotes and watch every finished book take its place in a warm row of your own.">
+  <meta name="theme-color" content="#F6F1E9">
+  <link rel="icon" type="image/png" href="assets/img/favicon-96.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lumerow — a cozy reading tracker for iPhone">
+  <meta property="og:description" content="Read a little. Light up your row.">
+  <meta property="og:image" content="assets/img/logo-512.webp">
+  <link rel="preload" href="assets/fonts/DMSerifDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Caveat-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="nav__inner wrap">
+      <a class="brand" href="#top" aria-label="Lumerow home">
+        <img src="assets/img/logo-512.webp" alt="" width="40" height="40">
+        <span>Lumerow</span>
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="Main">
+        <a href="#shelf">Shelf</a>
+        <a href="#focus">Focus</a>
+        <a href="#stats">Stats</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn--ink nav__cta" href="#" data-appstore>Get the app</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO: a real shelf, a lamp that follows you -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__top">
+        <div class="hero__copy">
+          <p class="hand hero__kicker"><span>a cozy reading tracker for iPhone</span>
+            <svg class="hero__arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 6c14 2 30 10 40 26M44 32l-1-11M44 32l-10-4"/></svg>
+          </p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="ln"><span>Read a little.</span></span>
+            <span class="ln"><span>Light up your <span class="mark">row<svg class="scrib" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15C46 6 120 3 197 11"/><path d="M26 20c48-6 104-7 150-3"/></svg></span>.</span></span>
+          </h1>
+        </div>
+        <div class="hero__side">
+          <p class="hero__lede">Lumerow times your reading, keeps your streak and gives every book you finish its place on a shelf of your own. Warm, quiet, a little bit magic.</p>
+          <div class="hero__actions">
+            <a class="store-badge" href="#" data-appstore aria-label="Download Lumerow on the App Store">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.62c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.1 8.79.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.18-.02 1.93-1.08 2.66-2.14.83-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.2 6.17c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.57-1.23z"/></svg>
+              <span><small>Download on the</small>App Store</span>
+            </a>
+            <p class="soon-note" data-soon hidden>Coming soon · iPhone</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene" id="scene" aria-hidden="true">
+        <div class="stage" id="stage">
+          <div class="row" id="row"></div>
+        </div>
+        <div class="plank"><i></i><i></i></div>
+        <p class="scene__hint hand"><span data-hint-pointer>move the lamp · pull a book</span><span data-hint-touch>tap a book to pull it out</span></p>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Focus mode</span><i>✦</i><span>Reading streaks</span><i>✦</i><span>Shelf themes</span><i>✦</i><span>Quotes from a photo</span><i>✦</i><span>Yearly challenge</span><i>✦</i><span>Goodreads import</span><i>✦</i><span>Widgets</span><i>✦</i><span>Reading stats</span><i>✦</i>
+        <span>Focus mode</span><i>✦</i><span>Reading streaks</span><i>✦</i><span>Shelf themes</span><i>✦</i><span>Quotes from a photo</span><i>✦</i><span>Yearly challenge</span><i>✦</i><span>Goodreads import</span><i>✦</i><span>Widgets</span><i>✦</i><span>Reading stats</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- 01 SHELF -->
+    <section class="chapter chapter--paper" id="shelf">
+      <span class="bignum" data-speed="-0.18" aria-hidden="true">01</span>
+      <div class="wrap chapter__grid">
+        <div class="chapter__text">
+          <p class="kicker reveal"><span>No. 01</span> The Shelf</p>
+          <h2 class="title" data-split>Your books, spine&nbsp;by&nbsp;spine.</h2>
+          <p class="body reveal">Every book you add stands on a real-looking wooden shelf. Tap a spine to pull it out. Prefer covers or a tidy list? Switch the view whenever you like.</p>
+          <ul class="ticks reveal-list">
+            <li>Shelf, cover grid or list view</li>
+            <li>Themes like <i>Botanical Study</i>, <i>Reading Nook</i> and <i>Midnight Library</i></li>
+            <li>Decor between the books: plants, candles, little plaques</li>
+            <li>Collections of your own: <i>Favourites</i>, <i>Summer reads</i>, <i>Book club</i></li>
+          </ul>
+        </div>
+        <div class="chapter__art duo reveal">
+          <div class="phone" data-speed="0.06"><img src="assets/screens/customize.webp" alt="Customize Shelf screen with the Botanical Study theme, plants and labelled shelves" loading="lazy" width="600" height="1298"></div>
+          <div class="phone phone--offset" data-speed="-0.1"><img src="assets/screens/grid.webp" alt="Library shown as a grid of book covers" loading="lazy" width="600" height="1723"></div>
+          <p class="hand note note--a">make it yours ✦</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 ADD -->
+    <section class="chapter chapter--sand" id="add">
+      <span class="bignum bignum--left" data-speed="-0.18" aria-hidden="true">02</span>
+      <div class="wrap chapter__grid chapter__grid--flip">
+        <div class="chapter__text">
+          <p class="kicker reveal"><span>No. 02</span> Adding books</p>
+          <h2 class="title" data-split>Add a book in a&nbsp;second.</h2>
+          <p class="body reveal">Search by title, author or ISBN, or just point the camera at the barcode. Covers and details fill in by themselves. Moving from another app? Bring your whole library with you.</p>
+          <ul class="ticks reveal-list">
+            <li>Online search with covers</li>
+            <li>Barcode scanner</li>
+            <li>Import from Goodreads, StoryGraph or a CSV file</li>
+            <li>Add any book by hand, with your own cover photo</li>
+          </ul>
+        </div>
+        <div class="chapter__art duo reveal">
+          <div class="phone" data-speed="0.06"><img src="assets/screens/scan.webp" alt="Barcode scanner pointed at a book" loading="lazy" width="600" height="1298"></div>
+          <div class="phone phone--offset" data-speed="-0.1"><img src="assets/screens/add.webp" alt="Add Book screen with online search results and covers" loading="lazy" width="600" height="1295"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 FOCUS -->
+    <section class="chapter chapter--forest" id="focus">
+      <span class="bignum" data-speed="-0.18" aria-hidden="true">03</span>
+      <div class="wrap chapter__grid">
+        <div class="chapter__text">
+          <p class="kicker reveal"><span>No. 03</span> Focus mode</p>
+          <h2 class="title" data-split>Sit down. Start the timer. <em>Read.</em></h2>
+          <p class="body reveal">A reading session is a small ritual. Lumerow keeps time while you read and, if you wander off to another app, gently calls you back to the page. At the end you see what the evening gave you.</p>
+          <ul class="ticks reveal-list">
+            <li>Session timer with your current page</li>
+            <li>A soft nudge when you leave mid-session</li>
+            <li>Minutes, pages and distractions, all in one summary</li>
+            <li>“About 3 h left”: the rest of the book at your own pace</li>
+          </ul>
+        </div>
+        <div class="chapter__art duo reveal">
+          <div class="phone phone--light" data-speed="0.06"><img src="assets/screens/focus.webp" alt="Focus session timer for The Quiet Hours" loading="lazy" width="600" height="1298"></div>
+          <div class="phone phone--light phone--offset" data-speed="-0.1"><img src="assets/screens/summary.webp" alt="Session summary: 26 minutes, 26 pages, goal met, 14-day streak" loading="lazy" width="600" height="1192"></div>
+          <p class="hand note note--b">lovely sit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 GOALS -->
+    <section class="chapter chapter--blush" id="goals">
+      <span class="bignum bignum--left" data-speed="-0.18" aria-hidden="true">04</span>
+      <div class="wrap chapter__grid chapter__grid--flip">
+        <div class="chapter__text">
+          <p class="kicker reveal"><span>No. 04</span> Goals &amp; streaks</p>
+          <h2 class="title" data-split>Small goals. Long&nbsp;streaks.</h2>
+          <p class="body reveal">Set a daily goal in minutes or pages and a number of books for the year. Lumerow shows whether you're ahead or behind, and how much to read to catch up. No guilt, just a clear picture.</p>
+          <ul class="ticks reveal-list">
+            <li>Yearly challenge with your pace</li>
+            <li>Daily goal and a streak of days in a row</li>
+            <li>Badges for books, pages, streaks and focused sessions</li>
+            <li>Alternative app icons you unlock as you read</li>
+          </ul>
+        </div>
+        <div class="chapter__art duo reveal">
+          <div class="phone" data-speed="0.06"><img src="assets/screens/goals.webp" alt="Goals screen with yearly challenge and daily goal" loading="lazy" width="600" height="1732"></div>
+          <div class="phone phone--offset" data-speed="-0.1"><img src="assets/screens/achievements.webp" alt="Achievements screen with reading badges" loading="lazy" width="600" height="1440"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PULL QUOTE -->
+    <section class="pull wrap" aria-label="Quote">
+      <blockquote>
+        <p data-split>“Some hours are only quiet because we finally listen.”</p>
+        <footer class="reveal"><span class="hand">from your quotes</span> · The Quiet Hours, p. 87</footer>
+      </blockquote>
+    </section>
+
+    <!-- 05 STATS -->
+    <section class="chapter chapter--paper" id="stats">
+      <span class="bignum" data-speed="-0.18" aria-hidden="true">05</span>
+      <div class="wrap chapter__grid">
+        <div class="chapter__text">
+          <p class="kicker reveal"><span>No. 05</span> Statistics</p>
+          <h2 class="title" data-split>See how you really read.</h2>
+          <p class="body reveal">Day, week, month or year: every view tells a small story. Your reading speed, favourite genres and authors, how focused your sessions were, and a calendar filled with the covers of what you read.</p>
+          <ul class="ticks reveal-list">
+            <li>Pages and minutes over any period</li>
+            <li>Reading speed and plan vs. actual</li>
+            <li>Genres, authors and focus statistics</li>
+            <li>Reading calendar with book covers</li>
+          </ul>
+        </div>
+        <div class="chapter__art duo reveal">
+          <div class="phone" data-speed="0.06"><img src="assets/screens/stats-week.webp" alt="Weekly statistics: 120 pages, 5 of 7 reading days" loading="lazy" width="600" height="2798"></div>
+          <div class="phone phone--offset" data-speed="-0.1"><img src="assets/screens/calendar.webp" alt="Monthly statistics with a reading calendar of book covers" loading="lazy" width="600" height="2888"></div>
+          <p class="hand note note--a">5 of 7 days!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 QUOTES -->
+    <section class="chapter chapter--sage" id="quotes">
+      <span class="bignum bignum--left" data-speed="-0.18" aria-hidden="true">06</span>
+      <div class="wrap chapter__grid chapter__grid--flip">
+        <div class="chapter__text">
+          <p class="kicker reveal"><span>No. 06</span> Quotes &amp; notes</p>
+          <h2 class="title" data-split>Keep the lines that stay with&nbsp;you.</h2>
+          <p class="body reveal">Photograph a page and Lumerow picks up the text right on your iPhone, page number included. Add your thoughts, and every quote stays with its book.</p>
+          <ul class="ticks reveal-list">
+            <li>Scan a page: text is recognized on-device</li>
+            <li>Page and chapter for every quote</li>
+            <li>Notes for each book</li>
+            <li>Share a quote or a session as a pretty card</li>
+          </ul>
+        </div>
+        <div class="chapter__art solo reveal">
+          <div class="phone" data-speed="-0.08"><img src="assets/screens/quote.webp" alt="Add Quote screen with a scanned line and page number found on the photo" loading="lazy" width="600" height="1298"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 WIDGETS -->
+    <section class="chapter chapter--paper" id="widgets">
+      <div class="wrap">
+        <div class="center-head">
+          <p class="kicker reveal"><span>No. 07</span> Widgets</p>
+          <h2 class="title" data-split>Your row, right on the Home&nbsp;Screen.</h2>
+          <p class="body reveal">Your current book, your streak and your shelf, one glance away on the Home Screen and the Lock Screen.</p>
+        </div>
+        <div class="widgets reveal" aria-hidden="true">
+          <div class="w w--book">
+            <div class="w__cover"></div>
+            <div><b>The Quiet Hours</b><span class="w__pct"><span data-count="35">0</span>%</span></div>
+            <span class="w__btn">▷&nbsp; Read</span>
+          </div>
+          <div class="w w--streak">
+            <span class="w__top"><svg viewBox="0 0 24 24"><path fill="#EE5B2B" d="M12 2c.6 3.3-1.4 5.1-3 6.9C7.6 10.4 6 12.3 6 15a6 6 0 0 0 12 0c0-2.3-1-4.2-2.3-5.6.1 1.5-.4 2.8-1.6 3.4.3-3.9-.9-7.8-2.1-10.8z"/></svg><span>Streak</span></span>
+            <b data-count="14">0</b><span>days</span>
+            <span class="w__bar"><i></i></span>
+            <small>Today 14 / 20 min</small>
+          </div>
+          <div class="w w--shelf">
+            <div class="w__books">
+              <i style="--c:#1F3B32;--h:88%">The Quiet Hours</i><i style="--c:#EE5B2B;--h:70%">Salt &amp; Lemon</i><i style="--c:#F4B9C1;--h:80%">A Year of Tea</i><i style="--c:#9DAE93;--h:74%">Small Gardens</i><i style="--c:#E9C46A;--h:92%">Ordinary Light</i><i style="--c:#1B1A17;--h:72%">Glasshouse</i><i style="--c:#3E4A6B;--h:78%">Night Ferry</i><i style="--c:#B5523B;--h:74%">Tidewater</i>
+            </div>
+            <span class="w__plank"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY BAND -->
+    <section class="promise">
+      <div class="wrap promise__grid">
+        <h2 class="title" data-split>No account. No ads. Your library stays&nbsp;yours.</h2>
+        <ul class="promise__list reveal-list">
+          <li><b>On your iPhone.</b> Books, sessions, notes and quotes live on your device and sync through your own iCloud.</li>
+          <li><b>Private by design.</b> Barcodes and page photos are read on-device. Nothing is sold, nothing is tracked across apps.</li>
+          <li><b>Speaks your language.</b> English, Deutsch, Español and Français.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq wrap" id="faq">
+      <div class="faq__head">
+        <p class="kicker reveal"><span>Questions</span></p>
+        <h2 class="title" data-split>Good to know</h2>
+      </div>
+      <div class="faq__list reveal-list">
+        <details>
+          <summary>Do I need an account?</summary>
+          <div class="faq__a"><p>No. Open the app and start adding books. Your library syncs between your devices through your own iCloud account.</p></div>
+        </details>
+        <details>
+          <summary>Can I bring my library from Goodreads?</summary>
+          <div class="faq__a"><p>Yes. Export your library from Goodreads or StoryGraph (or any app that makes a CSV file) and import it into Lumerow. Your shelves, ratings and finish dates come along.</p></div>
+        </details>
+        <details>
+          <summary>What does focus mode actually do?</summary>
+          <div class="faq__a"><p>While a reading session is running, Lumerow notices if you switch to another app and sends a gentle “come back to your book” notification. It counts these moments, so you can see how focused your reading was. It doesn't block other apps.</p></div>
+        </details>
+        <details>
+          <summary>How do I cancel a subscription?</summary>
+          <div class="faq__a"><p>Subscriptions are handled by Apple. Open <b>Settings → your name → Subscriptions</b> on your iPhone, choose Lumerow and tap Cancel Subscription. To restore a purchase on a new phone, use “Restore purchases” in the app.</p></div>
+        </details>
+        <details>
+          <summary>How do I delete my data?</summary>
+          <div class="faq__a"><p>Go to <b>Profile → Delete all data</b> in the app. This removes your library from the device and from your iCloud. We keep no copy on our own servers.</p></div>
+        </details>
+        <details>
+          <summary>I found a bug or have an idea</summary>
+          <div class="faq__a"><p>Wonderful! Please <a href="#contact">write to us</a>. We read every message.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="wrap contact__grid">
+        <div class="contact__intro">
+          <p class="kicker reveal"><span>Support</span></p>
+          <h2 class="title" data-split>Write to us.</h2>
+          <p class="body reveal">A question, a bug, an idea for the next version, or just a book you loved. Leave a note and we'll reply to your email.</p>
+          <p class="hand hand--tilt reveal">we read every letter ✉</p>
+        </div>
+
+        <form class="form reveal" id="contact-form" novalidate>
+          <div class="form__row">
+            <label class="field">
+              <span>Your name</span>
+              <input type="text" name="name" autocomplete="name" required maxlength="100">
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" required maxlength="200">
+            </label>
+          </div>
+          <fieldset class="field topics">
+            <legend>What's it about?</legend>
+            <label><input type="radio" name="topic" value="Feedback" checked><span>Feedback</span></label>
+            <label><input type="radio" name="topic" value="Bug report"><span>Bug</span></label>
+            <label><input type="radio" name="topic" value="Feature idea"><span>Idea</span></label>
+            <label><input type="radio" name="topic" value="Subscription"><span>Subscription</span></label>
+            <label><input type="radio" name="topic" value="Other"><span>Other</span></label>
+          </fieldset>
+          <label class="field">
+            <span>Message</span>
+            <textarea name="message" rows="5" required maxlength="5000" placeholder="Tell us anything…"></textarea>
+          </label>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form__foot">
+            <button class="btn btn--accent" type="submit"><span class="btn__label">Send message</span></button>
+            <p class="form__legal">By sending, you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+          </div>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="footer__word" data-letters aria-hidden="true">Lumerow</p>
+      <div class="footer__row">
+        <a class="brand brand--small" href="#top"><img src="assets/img/logo-512.webp" alt="" width="32" height="32"><span>Lumerow</span></a>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="#contact">Support</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+        </nav>
+        <p class="footer__copy">© <span data-year>2026</span> Lumerow</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="script.js?v=4" defer></script>
+</body>
+</html>

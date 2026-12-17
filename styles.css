@@ -519,6 +519,9 @@ a { color: inherit; }
 .contact { background: var(--sand); padding: clamp(90px, 10vw, 130px) 0; position: relative; overflow: hidden; }
 .contact > .wrap { position: relative; z-index: 1; }
 .contact__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(40px, 6vw, 90px); align-items: start; }
+.contact__mail { margin: 0 0 26px; color: var(--ink-2); }
+.contact__mail a { display: inline-block; margin-top: 4px; font: 400 1.45rem/1.2 var(--serif); color: var(--ink); text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 100%/0 2px no-repeat; transition: background-size .5s var(--ease-out); }
+.contact__mail a:hover { background-size: 100% 2px; }
 .form {
   background: var(--surface); border-radius: 28px; padding: clamp(24px, 3.4vw, 40px);
   border: 1px solid var(--line);

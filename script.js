@@ -9,6 +9,10 @@ const CONFIG = {
   // Access key from https://web3forms.com (enter your email there and
   // the key arrives by mail). Messages from the form go to that email.
   WEB3FORMS_KEY: "YOUR_WEB3FORMS_ACCESS_KEY",
+
+  // Support inbox. Until the Web3Forms key is set, the form opens the
+  // visitor's mail app with a ready letter to this address.
+  SUPPORT_EMAIL: "lumerowsup@proton.me",
 };
 /* ============================================================ */
 
@@ -575,13 +579,16 @@ if (form) {
       bad.focus();
       return;
     }
-    if (!CONFIG.WEB3FORMS_KEY || CONFIG.WEB3FORMS_KEY.startsWith("YOUR_")) {
-      setStatus("The form isn't connected yet. Please try again a little later.", "err");
-      return;
-    }
-
     const data = Object.fromEntries(new FormData(form));
     if (data.botcheck) return; // a bot filled the hidden field
+
+    if (!CONFIG.WEB3FORMS_KEY || CONFIG.WEB3FORMS_KEY.startsWith("YOUR_")) {
+      const subject = `Lumerow · ${data.topic || "Message"}`;
+      const body = `${data.message.trim()}\n\n— ${data.name.trim()} (${data.email.trim()})`;
+      window.location.href = `mailto:${CONFIG.SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setStatus(`Opening your mail app… If nothing happens, write to ${CONFIG.SUPPORT_EMAIL}`, "ok");
+      return;
+    }
 
     const payload = {
       access_key: CONFIG.WEB3FORMS_KEY,
@@ -613,7 +620,7 @@ if (form) {
         '<p class="hand">thank you!</p><h3>Your letter is on its way.</h3>' +
         "<p>We'll reply to " + escapeHtml(payload.email) + " soon.</p>";
     } catch (err) {
-      setStatus("Something went wrong and the message wasn't sent. Please try again in a minute.", "err");
+      setStatus(`Something went wrong and the message wasn't sent. Please try again, or write to ${CONFIG.SUPPORT_EMAIL}`, "err");
       button.disabled = false;
       label.textContent = "Send message";
     }
